@@ -3,6 +3,8 @@
 3.) mkdir -p ~/.config/labwc
 cp /usr/share/doc/labwc/rc.xml.all ~/.config/labwc/rc.xml
 4.) sudo apt update && sudo apt upgrade -y
+sudo groupadd seatd
+
 sudo apt install labwc foot seatd kitty
 5.) Berechtigung :
 sudo usermod -aG video,render,seat $USER
