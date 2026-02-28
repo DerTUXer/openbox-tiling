@@ -1,0 +1,93 @@
+1.) Ubuntu server installieren :
+2.) sudo apt update && sudo apt install labwc
+3.) mkdir -p ~/.config/labwc
+cp /usr/share/doc/labwc/rc.xml.all ~/.config/labwc/rc.xml
+4.) sudo apt update && sudo apt upgrade -y
+sudo apt install labwc foot seatd kitty
+5.) Berechtigung :
+sudo usermod -aG video,render,seat $USER
+sudo systemctl enable --now seatd
+
+20.) Starten bon labwc:
+dbus-run-session labwc
+21.) Hier Wofi && waybar einrichten:
+mkdir -p ~/.config/labwc
+cp /usr/share/doc/labwc/rc.xml.all ~/.config/labwc/rc.xml
+
+30.) .bash_profile bearbeiten: 
+nano ~/.bash_profile
+31.) Autostart-Code einfügen:
+if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
+  exec dbus-run-session labwc
+fi
+32.) Automatische Programme:
+mkdir -p ~/.config/labwc
+nano ~/.config/labwc/autostart
+
+# Beispiel: Hintergrundbild und Panel
+swaybg -i /pfad/zu/deinem/bild.jpg -m fill & waybar &
+
+33.) Wofi vs. (Fuzzel) swaybg waybar installieren 
+mkdir -p ~/.config/labwc
+cp /usr/share/doc/labwc/rc.xml.all ~/.config/labwc/rc.xml
+
+34.) Dienste:
+sudo apt install mako-notifier wl-clipboard wlr-randr xdg-desktop-portal-wlr swaylock swayidle pipewire wireplumber
+sudo apt install network-manager network-manager-gnome
+-'>sudo systemctl enable --now NetworkManager
+
+Im Tray anzeigen:
+Füge nm-applet --indicator & zu deiner ~/.config/labwc/autostart hinzu. Damit das Icon erscheint, muss deine Statusleiste (z. B. Waybar) ein Tray-Modul besitzen. 
+
+35.)
+
+
+
+40.) System refresh:
+labwc --reconfigure
+
+41,) rechts klick menu
+~/.config/labwc/menu.xml
+
+Inhalt:
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <menu id="root-menu" label="Lauch">
+    <item label="Terminal"><action name="Execute" command="foot" /></item>
+    <item label="Browser"><action name="Execute" command="firefox" /></item>
+    <separator />
+    <item label="Exit"><action name="Exit" /></item>
+  </menu>
+</openbox_menu>
+
+
+44.) themerc-override:
+nano ~/.config/labwc/themerc-override
+
+# Fensterrahmen-Farbe (aktiv/inaktiv)
+window.active.border.color: #007acc
+window.inactive.border.color: #444444
+
+# Breite des Rahmens in Pixeln
+window.active.border.width: 2
+window.inactive.border.width: 1
+
+# Titelleiste (Hintergrundfarbe)
+window.active.title.bg.color: #1e1e1e
+window.inactive.title.bg.color: #121212
+
+# Textfarbe in der Titelleiste
+window.active.label.text.color: #ffffff
+window.inactive.label.text.color: #888888
+
+# Ecken abrunden (falls gewünscht)
+border.width: 1
+padding.width: 4
+
+50.) Abgerundete Ecken, rc.xml :
+<theme>
+  <name>Bear2</name>
+  <cornerRadius>8</cornerRadius>
+</theme>
+
+51.)
