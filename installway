@@ -6,7 +6,7 @@ cp /usr/share/doc/labwc/rc.xml.all ~/.config/labwc/rc.xml
 sudo groupadd seatd
 
 sudo apt install labwc foot seatd kitty
-5.) Berechtigung :
+5.) Berechtigung:
 sudo usermod -aG video,render,seat $USER
 sudo systemctl enable --now seatd
 
